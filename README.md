@@ -18,7 +18,7 @@ Source: Hotel Booking Demand Datasets, Nuno Antonio, Ana Almeida and Luis Nunes,
 
 ### Tools and Technologies
 
-Excel: Excel table, COUNTIFS, SUMIFS, AVERAGEIFS, MINIFS, INDEX and MATCH, LOOKUP, TEXT, data validation dropdowns, named ranges, charts and a what if model
+Excel: Excel table, PivotTable, PivotChart and slicers, COUNTIFS, SUMIFS, AVERAGEIFS, MINIFS, INDEX and MATCH, LOOKUP, TEXT, data validation dropdowns, named ranges, charts and a what if model
 
 Python (pandas, openpyxl): data cleaning, building the workbook and checking every headline figure
 
@@ -40,6 +40,8 @@ Dashboard: the one page view. Hotel and Year dropdowns, five KPI cards, a one li
 
 Analysis: every table behind the charts, built with COUNTIFS, SUMIFS and AVERAGEIFS. Two criteria cells, named fHotel and fYear, turn the dropdown choices into criteria that every formula shares ("*" for all hotels, "<>" for all years).
 
+Pivot Analysis: a PivotTable of booking value by market segment and booking status (checked out, cancelled, no show), with Hotel and Arrival Year slicers and a stacked PivotChart. It gives the same €16.7m lost as the formula based dashboard (€16.3m cancelled plus €0.4m no shows), so the two methods check each other.
+
 What If: enter the share of cancellations prevented and see the revenue won back, the growth in room revenue and the new cancellation rate, with a scenario table from 5% to 25%.
 
 Bookings: the cleaned data as an Excel table, with the calculated columns.
@@ -49,6 +51,20 @@ Lookups: lead time bands, country names, plain names for market segments and the
 Notes: source, cleaning steps and definitions.
 
 All the written insights are formulas. For example, the lead time insight reads its numbers straight from the Analysis sheet, so it stays true when the hotel or year changes.
+
+### Inside the Workbook
+
+**Analysis sheet.** The formula tables behind every chart. The two criteria cells at the top come from the dashboard dropdowns.
+
+![Analysis sheet](images/analysis_tables.png)
+
+**Pivot Analysis sheet.** Booking value by market segment and status, filtered with slicers.
+
+![Pivot Analysis sheet](images/pivot_analysis.png)
+
+**What If sheet.** Change the yellow input to test how much revenue fewer cancellations would win back.
+
+![What If sheet](images/what_if.png)
 
 ### Analysis Areas
 
@@ -92,7 +108,7 @@ I recalculated 20 headline figures from the raw CSV with pandas and compared eac
 
 ```bash
 pip install pandas openpyxl
-python python/build_workbook.py       # builds excel/Hotel_Booking_Demand_Dashboard.xlsx from the raw CSV
+python python/build_workbook.py       # rebuilds the formula sheets and dashboard from the raw CSV (the PivotTable sheet was built by hand in Excel)
 python python/validate_findings.py    # checks 20 figures against the workbook (open and save the workbook in Excel first so values are calculated)
 ```
 

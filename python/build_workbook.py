@@ -151,10 +151,6 @@ an["A1"] = "Analysis tables (all formulas, driven by the Dashboard filters)"
 an["A1"].font = f(14, True, WINE)
 an["A3"], an["B3"] = "Hotel filter", '=IF(Dashboard!$AJ$1="All Hotels","*",Dashboard!$AJ$1)'
 an["A4"], an["B4"] = "Year filter", '=IF(Dashboard!$AW$1="All Years","<>",Dashboard!$AW$1)'
-an["C3"] = "a star matches every hotel"
-an["C4"] = "not blank matches every year"
-for c in ["C3", "C4"]:
-    an[c].font = f(9, False, MUTE, True)
 wb.defined_names["fHotel"] = DefinedName("fHotel", attr_text="Analysis!$B$3")
 wb.defined_names["fYear"] = DefinedName("fYear", attr_text="Analysis!$B$4")
 FLT = f"{H},fHotel,{YR},fYear"
@@ -296,8 +292,6 @@ for c in "BCDEFG":
 # ---------- What If ----------
 wi["A1"] = "What if we prevent some cancellations?"
 wi["A1"].font = f(16, True, WINE)
-wi["A2"] = "Change the blue cell. The result follows the hotel and year chosen on the Dashboard."
-wi["A2"].font = f(11, False, MUTE, True)
 wi["A4"], wi["B4"] = "Share of cancellations prevented", 0.10
 wi["B4"].font = f(12, True, "0000FF")
 wi["B4"].fill = fill("FFF8D6")
@@ -329,9 +323,6 @@ for j, s in enumerate([0.05, 0.10, 0.15, 0.20, 0.25]):
     wi[f"B{r}"].number_format = EUR
     wi[f"C{r}"].number_format = PCT
     wi[f"D{r}"].number_format = PCT
-wi["A22"] = ("Assumption: every prevented cancellation becomes a stay at the price booked. "
-             "In practice some rooms would have been resold, so read these figures as the upper limit.")
-wi["A22"].font = f(10, False, MUTE, True)
 wi.column_dimensions["A"].width = 40
 for c in "BCD":
     wi.column_dimensions[c].width = 24
